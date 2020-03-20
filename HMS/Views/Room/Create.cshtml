@@ -1,0 +1,172 @@
+﻿@model HMS.Models.Room
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="col-md-12 row mb-2">
+                <div class="col-sm-6">
+                    <h1>Rooms</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Rooms</li>
+                    </ol>
+                </div>
+            </div>
+            <br />
+            <div class="col-md-12">
+                <a asp-action="Index" class="btn btn-info"><i class="fa fa-arrow-left"></i>&nbsp; Back</a>
+            </div>
+            
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Create Room</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                    <form asp-action="Create">
+                        <div class="card-body">
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                            <div class="form-group col-md-6">
+                                <label asp-for="RoomTypeID" class="control-label"></label>
+                                @*<input asp-for="RoomTypeID" class="form-control" />*@
+                                @*@Html.DropDownListFor(model => model.RoomTypeID, new SelectList(Model.RoomTypeCollection, "RoomType_ID", "RoomType_Name"), "Select")*@
+                                <select asp-for="RoomTypeID" class="form-control" asp-items="@(new SelectList(ViewBag.ListofCountry,"RoomType_ID","RoomType_Name"))">
+                                </select>
+                                <span asp-validation-for="RoomTypeID" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label asp-for="RoomName" class="control-label"></label>
+                                <input asp-for="RoomName" class="form-control" />
+                                <span asp-validation-for="RoomName" class="text-danger"></span>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label asp-for="RoomCode" class="control-label"></label>
+                                <input asp-for="RoomCode" class="form-control" />
+                                <span asp-validation-for="RoomCode" class="text-danger"></span>
+                            </div>
+                            <div class="row col-md-6" style="padding-right: 0px;">
+                                <div class="form-group col-md-6">
+                                    <label asp-for="NoOfBed" class="control-label"></label>
+                                    <input asp-for="NoOfBed" class="form-control" />
+                                    <span asp-validation-for="NoOfBed" class="text-danger"></span>
+                                </div>
+                                <div class="form-group col-md-6" style="padding-right: 0px;">
+                                    <label asp-for="NoOfBedRoom" class="control-label"></label>
+                                    <input asp-for="NoOfBedRoom" class="form-control" />
+                                    <span asp-validation-for="NoOfBedRoom" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label asp-for="NoOfBathroom" class="control-label"></label>
+                                <input asp-for="NoOfBathroom" class="form-control" />
+                                <span asp-validation-for="NoOfBathroom" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="checkbox" style="padding-right: 20px;padding-left:18px">
+                                    <label>
+                                        <input asp-for="ExtraBed" /> @Html.DisplayNameFor(model => model.ExtraBed)
+                                    </label>
+                                </div>
+
+                                <div class="checkbox" style="padding-right: 20px;">
+                                    <label>
+                                        <input asp-for="PoolView" /> @Html.DisplayNameFor(model => model.PoolView)
+                                    </label>
+                                </div>
+
+                                <div class="checkbox" style="padding-right: 20px;">
+                                    <label>
+                                        <input asp-for="MountainView" /> @Html.DisplayNameFor(model => model.MountainView)
+                                    </label>
+                                </div>
+
+                                <div class="checkbox" style="padding-right: 20px;">
+                                    <label>
+                                        <input asp-for="GardenView" /> @Html.DisplayNameFor(model => model.GardenView)
+                                    </label>
+                                </div>
+
+                                <div class="checkbox" style="padding-right: 20px;">
+                                    <label>
+                                        <input asp-for="SeaView" /> @Html.DisplayNameFor(model => model.SeaView)
+                                    </label>
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <input type="submit" value="Create" class="btn btn-info" />
+                        </div>
+
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-6 col-md-6 col-lg-4">
+                                    @if (ViewBag.SelectedValue != null)
+                                    {
+                                        <text>Selected Country ID: </text> @ViewBag.SelectedValue;
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+
+        @section Scripts {
+            @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+        }
+    </section>
+    <!-- /.content -->
+</div>
+@*<div class="content-wrapper">
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Menu Types</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Menu Types</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Create Menu Type</h3>
+                    </div>
+                    <form asp-action="Create">
+                        <div class="card-body">
+                        </div>
+                    </form>
+                </div>
+            </div>
+    </section>
+</div>*@

@@ -1,0 +1,89 @@
+﻿@model HMS.ViewModel.MenuViewModel
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Menus</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Menus</li>
+                        </ol>
+                    </div>
+                </div>
+                <a asp-action="Index" class="btn btn-info" style="margin-right:10px"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Back</a>
+                <a asp-action="Edit" asp-route-id="@Model.MenuID" class="btn btn-info" ><i class="fa fa-pen"></i>&nbsp;&nbsp;Edit</a>
+
+
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Menu Details</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.MenuID)</b></td>
+                                <td>@Html.DisplayFor(model => model.MenuID)</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.MenuTypeID)</b></td>
+                                <td>@Html.DisplayFor(model => model.MenuTypeID)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.MenuName)</b></td>
+                                <td>@Html.DisplayFor(model => model.MenuName)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.Image)</b></td>
+                                <td><img src="~/Upload/Images/@Model.Image.FileName"
+                                     class="rounded-circle"
+                                     height="50" width="50"
+                                     asp-append-version="true" /></td>
+
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.Price)</b></td>
+                                <td>@Html.DisplayFor(model => model.Price)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.Remark)</b></td>
+                                <td>@Html.DisplayFor(model => model.Remark)</td>
+                            </tr>
+                        </table>
+                    </div>
+
+
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+
+
+    </section>
+    <!-- /.content -->
+</div>

@@ -1,0 +1,106 @@
+﻿@model IEnumerable<HMS.ViewModel.MenuViewModel>
+
+@{
+    ViewData["Title"] = "Index";
+}
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Menus</h1>
+                </div>
+                <div class="col-sm-6">
+                    <ol class="breadcrumb float-sm-right">
+                        <li class="breadcrumb-item breadcrumb-info"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">Menu</li>
+                    </ol>
+                </div>
+            </div>
+        </div><!-- /.container-fluid -->
+        <br />
+        <div class="col-md-12">
+            <a asp-action="Create" class="btn btn-info"><i class="fa fa-plus-square"></i>&nbsp; Create New</a>
+            <a asp-action="Index" class="btn btn-info"><i class="fa fa-redo"></i>&nbsp;</a>
+            <a asp-action="Index" class="btn btn-info"><i class="fa fa-search"></i>&nbsp;</a>
+        </div>
+
+
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Menu List</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <table id="example2" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.MenuTypeName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.MenuName)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Image)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Price)
+                                    </th>
+                                    <th>
+                                        @Html.DisplayNameFor(model => model.Remark)
+                                    </th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model)
+                                {
+                                    <tr>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.MenuTypeName)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.MenuName)
+                                        </td>
+                                        <td>
+                                                <img src="~/Upload/Images/@item.Image.FileName"
+                                                     class="rounded-circle"
+                                                     height="50" width="50"
+                                                     asp-append-version="true" />
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Price)
+                                        </td>
+                                        <td>
+                                            @Html.DisplayFor(modelItem => item.Remark)
+                                        </td>
+                                        <td>
+                                            <a asp-action="Edit" class="btn btn-info" asp-route-id="@item.MenuID"><i class="fa fa-pen"></i></a> |
+                                            <a asp-action="Details" class="btn btn-info" asp-route-id="@item.MenuID">&nbsp;&nbsp;<i class="fa fa-info"></i>&nbsp;&nbsp;</a> |
+                                            <a asp-action="Delete" class="btn btn-info" asp-route-id="@item.MenuID" onclick="return confirm('Delete?')"><i class="fa fa-trash"></i></a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <!-- /.card-body -->
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.col -->
+        </div>
+        <!-- /.row -->
+    </section>
+    <!-- /.content -->
+</div>
+<!-- /.content-wrapper -->

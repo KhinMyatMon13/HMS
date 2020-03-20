@@ -1,0 +1,105 @@
+﻿@model HMS.Models.Room
+
+@{
+    ViewData["Title"] = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Content Wrapper. Contains page content -->
+<div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Rooms</h1>
+                    </div>
+                    <div class="col-sm-6">
+                        <ol class="breadcrumb float-sm-right">
+                            <li class="breadcrumb-item"><a href="#">Home</a></li>
+                            <li class="breadcrumb-item active">Rooms</li>
+                        </ol>
+                    </div>
+                </div>
+                <a asp-action="Index" class="btn btn-info" style="margin-right:10px"><i class="fa fa-arrow-left"></i>&nbsp;&nbsp;Back</a>
+                    <a asp-action="Edit" asp-route-id="@Model.RoomID" class="btn btn-info" ><i class="fa fa-pen"></i>&nbsp;&nbsp;Edit</a>
+                    
+                
+            </div>
+        </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+        <div class="container-fluid">
+            <div class="col-md-12">
+                <!-- general form elements -->
+                <div class="card card-info">
+                    <div class="card-header">
+                        <h3 class="card-title">Room Details</h3>
+                    </div>
+                    <!-- /.card-header -->
+                    <!-- form start -->
+                  
+                    <div class="card-body">
+                        <table class="table table-bordered">
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.RoomTypeID)</b></td>
+                                <td>@Html.DisplayFor(model => model.RoomTypeID)</td>
+                            </tr>
+
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.RoomName)</b></td>
+                                <td>@Html.DisplayFor(model => model.RoomName)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.RoomCode)</b></td>
+                                <td>@Html.DisplayFor(model => model.RoomCode)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.NoOfBed)</b></td>
+                                <td>@Html.DisplayFor(model => model.NoOfBed)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.NoOfBedRoom)</b></td>
+                                <td>@Html.DisplayFor(model => model.NoOfBedRoom)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.NoOfBathroom)</b></td>
+                                <td>@Html.DisplayFor(model => model.NoOfBathroom)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.ExtraBed)</b></td>
+                                <td>@Html.DisplayFor(model => model.ExtraBed)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.PoolView)</b></td>
+                                <td>@Html.DisplayFor(model => model.PoolView)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.MountainView)</b></td>
+                                <td>@Html.DisplayFor(model => model.MountainView)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.GardenView)</b></td>
+                                <td>@Html.DisplayFor(model => model.GardenView)</td>
+                            </tr>
+                            <tr>
+                                <td><b>@Html.DisplayNameFor(model => model.SeaView)</b></td>
+                                <td>@Html.DisplayFor(model => model.SeaView)</td>
+                            </tr>
+                        </table>
+                    </div>
+                    
+                    
+                </div>
+                <!-- /.card -->
+            </div>
+            <!-- /.row -->
+        </div><!-- /.container-fluid -->
+
+    
+    </section>
+    <!-- /.content -->
+</div>
